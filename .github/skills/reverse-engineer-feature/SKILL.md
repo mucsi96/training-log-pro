@@ -24,11 +24,11 @@ Pick ONE item from `openspec/reverse-engineering/FEATURES.md`, study how the exi
 1. **Sync statuses from previous sessions**
    - Read `openspec/reverse-engineering/FEATURES.md`. If missing, stop and tell the user to run `reverse-engineer-inventory` first.
    - For every `[~]` item: if its change `<change-id>` is no longer active (`openspec list --json`) and appears under `openspec/changes/archive/`, mark it `[x]`.
-   - If any `[~]` item is still an active (unarchived) change, mention it to the user. Continue only if the item you pick does not extend a capability whose earlier item is still `[~]` (see step 2).
+   - If any `[~]` item is still an active (unarchived) change, mention it to the user. Continue only if the item you pick is not blocked by them (see step 2).
 
 2. **Pick the item**
    - If the user named an ID or capability, use it. Otherwise take the first `[ ]` item from the top (file order, not ID order, defines the sequence).
-   - If the item is `(extends)` and any earlier item of the same capability is not yet `[x]`, stop and ask the user to review and archive that change first - a delta spec needs the base spec in `openspec/specs/`. Offer the next `[ ]` item that is unblocked as an alternative.
+   - If the item is `(extends)` and any earlier item of the same capability is still `[ ]` or `[~]`, stop and ask the user to specify/review and archive that item first - a delta spec needs the base spec in `openspec/specs/`. Skipped (`[-]`) items count as satisfied and do not block. If the capability's spec does not exist because its `(new)` item was skipped, ask the user whether to treat this item as `(new)`. Offer the next `[ ]` item that is unblocked as an alternative.
    - If no `[ ]` items remain, report that the inventory is complete and list what is left to archive (`[~]`). When everything is `[x]`/`[-]`, suggest deleting `openspec/reverse-engineering/` and both `reverse-engineer-*` skills (in `.github/skills/`), and continuing with the normal OpenSpec workflow (`openspec-propose` → `openspec-apply-change` → `openspec-archive-change`).
    - Announce: "Reverse engineering **F<nn> `<capability-path>`** (new|extends) - <milestone>".
 
