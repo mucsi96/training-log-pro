@@ -9,7 +9,7 @@ metadata:
 
 Create (or refresh) `openspec/reverse-engineering/FEATURES.md`: a table of contents of every user-observable feature of this application, written as a checklist. A separate skill, `reverse-engineer-feature`, later picks items from this list one at a time and turns each into an OpenSpec spec.
 
-**Goal of the whole effort**: the specs in `openspec/specs/` must eventually describe the application so completely that it could be rebuilt from scratch on a different stack (for example React + Rust) and still pass an equivalent behavioral test suite. So the inventory is about *behavior*, not about code structure.
+**Goal of the whole effort**: the specs in `openspec/specs/` must eventually describe the application so completely that it could be rebuilt from scratch on any stack and still pass an equivalent behavioral test suite. So the inventory is about *behavior*, not about code structure.
 
 **Boundary**: This skill only writes `openspec/reverse-engineering/FEATURES.md`. Do not create changes, specs or edit source code.
 

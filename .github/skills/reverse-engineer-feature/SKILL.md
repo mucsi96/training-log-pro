@@ -7,9 +7,11 @@ metadata:
   temporary: true
 ---
 
+**Change ID**: throughout this skill, `<change-id>` is `reverse-engineer-` followed by the capability path with every `/` replaced by `-` (e.g. `identity/user-auth` → `reverse-engineer-identity-user-auth`). Always use this normalized ID for `openspec` commands and change folders; use the raw `<capability-path>` only for spec paths under `specs/`.
+
 Pick ONE feature from `openspec/reverse-engineering/FEATURES.md`, study how the existing application implements it, and capture its current behavior as an OpenSpec change that the user can review and then archive into `openspec/specs/`.
 
-**Goal**: the spec must let someone rebuild this feature from scratch on a different stack (e.g. React + Rust) with identical user-observable behavior. Document what the system does **today** - not what it should do. No new features, no fixes.
+**Goal**: the spec must let someone rebuild this feature from scratch on any stack with identical user-observable behavior. Document what the system does **today** - not what it should do. No new features, no fixes.
 
 **Boundary**: Do not edit application source code or tests. Only write under `openspec/`. Process exactly one feature per run, then stop.
 
@@ -19,12 +21,12 @@ Pick ONE feature from `openspec/reverse-engineering/FEATURES.md`, study how the 
 
 1. **Sync statuses from previous sessions**
    - Read `openspec/reverse-engineering/FEATURES.md`. If missing, stop and tell the user to run `reverse-engineer-inventory` first.
-   - For every `[~]` item: if `openspec/specs/<capability-path>/spec.md` exists and no active change `reverse-engineer-<capability-path>` remains (`openspec list --json`), mark it `[x]`.
+   - For every `[~]` item: if `openspec/specs/<capability-path>/spec.md` exists and no active change `<change-id>` remains (`openspec list --json`), mark it `[x]`.
    - If any `[~]` item is still an active (unarchived) change, mention it to the user, but continue - drafts can be reviewed in parallel.
 
 2. **Pick the feature**
    - If the user named an ID or capability, use it. Otherwise take the first `[ ]` item from the top.
-   - If no `[ ]` items remain, report that the inventory is complete and list what is left to archive (`[~]`). When everything is `[x]`/`[-]`, suggest deleting `openspec/reverse-engineering/` and both `reverse-engineer-*` skills (in `.agents/skills/`), and continuing with the normal OpenSpec workflow (`openspec-propose` → `openspec-apply-change` → `openspec-archive-change`).
+   - If no `[ ]` items remain, report that the inventory is complete and list what is left to archive (`[~]`). When everything is `[x]`/`[-]`, suggest deleting `openspec/reverse-engineering/` and both `reverse-engineer-*` skills (in `.github/skills/`), and continuing with the normal OpenSpec workflow (`openspec-propose` → `openspec-apply-change` → `openspec-archive-change`).
    - Announce: "Reverse engineering **F<nn> `<capability-path>`**".
 
 3. **Research the existing behavior** (read, don't guess)
@@ -33,9 +35,9 @@ Pick ONE feature from `openspec/reverse-engineering/FEATURES.md`, study how the 
    - Read the E2E tests and unit tests for the feature. Every tested behavior must appear as a scenario. Note behaviors that exist in code but are **untested**.
    - If the feature is unexpectedly large, it's fine to narrow it: specify a cohesive part and split the remainder into new inventory items (next free IDs, placed right after this one).
 
-4. **Create the change** `reverse-engineer-<capability-path>` (replace `/` with `-`):
+4. **Create the change** `<change-id>`:
    ```bash
-   openspec new change "reverse-engineer-<capability-path>"
+   openspec new change "<change-id>"
    ```
    Then for each artifact run `openspec instructions <artifact> --change "<name>"` and follow its template and rules, with these adaptations for reverse engineering:
 
@@ -61,9 +63,9 @@ Pick ONE feature from `openspec/reverse-engineering/FEATURES.md`, study how the 
      - [ ] 1.3 Archive the change to add the spec to openspec/specs
      ```
 
-5. **Validate**: `openspec validate "reverse-engineer-<capability-path>" --strict`. Fix all issues.
+5. **Validate**: `openspec validate "<change-id>" --strict`. Fix all issues.
 
-6. **Update the inventory**: mark the item `[~]` and append `- Change: openspec/changes/reverse-engineer-<capability-path>/`. Add any split-off items.
+6. **Update the inventory**: mark the item `[~]` and append `- Change: openspec/changes/<change-id>/`. Add any split-off items.
 
 7. **Report and stop**
    - Summary: number of requirements/scenarios, the open questions and suspicious behaviors from design.md, any untested behavior.

@@ -1,10 +1,11 @@
 schema: spec-driven
 
 context: |
-  Specs are stack-agnostic behavior contracts. The application must be rebuildable
-  from openspec/specs alone on a different stack (e.g. React + Rust) with identical
-  user-observable behavior. Never name frameworks, libraries or internal classes in specs;
-  put implementation details in design.md.
+  Specs are stack-agnostic behavior contracts: describe user-observable behavior
+  completely enough that the application could be reimplemented from openspec/specs
+  alone. Never name frameworks, libraries or internal classes in specs; put
+  implementation details in design.md. Specs do not change the target stack
+  defined in AGENTS.md.
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
