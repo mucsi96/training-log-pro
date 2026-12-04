@@ -15,6 +15,8 @@ Pick ONE item from `openspec/reverse-engineering/FEATURES.md`, study how the exi
 
 **Goal**: the specs, applied in order, must let someone rebuild the app from scratch on any stack, one release at a time, ending with identical user-observable behavior. Document what the system does **today** - not what it should do. No new features, no fixes.
 
+**Testing principles (non-negotiable)**: the rebuild follows the **testing trophy** and **TDD**. Each scenario is an acceptance criterion that a rebuild writes first as a failing, browser-driven E2E test and then makes pass. Therefore every scenario MUST be verifiable through the UI: GIVEN state arranged the way a test can (seeded data, mock external service responses, a device/plugin API call, a scheduler run), WHEN the user (or that external actor) acts, THEN what the **user sees** in the browser - using roles, labels and visible text. API-status or database assertions may appear only as additional AND-lines of a scenario that already has a UI-visible THEN. For deliverables with their own UI (e.g. the KOReader plugin), the scenarios are accepted by running the real host application with the deliverable installed and asserting on its screen and/or the web app. If an in-scope behavior has no UI-visible outcome, do not write a scenario for it alone: attach it as a constraint to a UI-verifiable requirement, or report it as not UI-testable.
+
 **Boundary**: Do not edit application source code or tests. Only write under `openspec/`. Process exactly one item per run, then stop.
 
 ---
@@ -36,7 +38,7 @@ Pick ONE item from `openspec/reverse-engineering/FEATURES.md`, study how the exi
    - Run `openspec list --specs`; read the current spec of this capability (for `(extends)`) and related specs (`openspec show "<id>" --type spec`) so you don't duplicate requirements already owned elsewhere - reference them instead.
    - Read the item's Scope: what is in, and what is deferred to which later items. Read those later items too, so you know exactly where the boundary is.
    - Start from the item's Sources, then follow the code: UI (routes, components, templates, form validation, empty/error states, texts users see), API (endpoints, request/response shapes, status codes, auth), persistence (stored fields, constraints, defaults), background jobs, external service calls, configuration. Extract only what the increment needs.
-   - Cover exactly the E2E tests listed in the item's Sources; every one of them must appear as at least one scenario. Note in-scope behaviors that exist in code but are **untested**.
+   - Cover exactly the E2E tests listed in the item's Acceptance (UI) and Supplementary lines; every one of them must appear as at least one scenario. Items marked `(to write)` must also become scenarios, phrased so that the missing UI test can be written directly from them. Note in-scope behaviors that exist in code but are **untested**, and existing tests that only assert on API/DB.
    - If you find in-area behavior owned by no item, do not silently absorb it: report it and propose a new item for it (step 6).
    - If the increment turns out larger than ~5 requirements or ~4 tests, narrow it: specify a cohesive, releasable part and split the remainder into new `(extends)` items (next free IDs, placed right after this one).
 
@@ -57,17 +59,18 @@ Pick ONE item from `openspec/reverse-engineering/FEATURES.md`, study how the exi
      - `(extends)`: `## ADDED Requirements` for new behavior, and `## MODIFIED Requirements` (full updated requirement text, same header as in the current spec) when the increment changes an earlier requirement, e.g. a hard-coded default becoming configurable.
      - Stack-agnostic behavior contract: observable UI behavior (in terms of what users see/do, labels and accessible roles where tests rely on them), API contracts (method, path, payload fields, status codes) where clients or external systems depend on them, persisted data semantics, validation rules, permissions, error cases, external integrations (which service, what is sent/received - at the contract level), timings/schedules, limits and defaults.
      - No class names, framework names (Angular, Spring, JPA...) or library choices.
-     - Use SHALL/MUST in requirement text. Every requirement has at least one `#### Scenario:` with **WHEN**/**THEN** (and **GIVEN**/**AND** where helpful). Use concrete example values taken from tests/fixtures.
+     - SHALL/MUST in requirement text. Every requirement has at least one `#### Scenario:` with **WHEN**/**THEN** (and **GIVEN**/**AND** where helpful). Use concrete example values taken from tests/fixtures. Every scenario's THEN states what the user sees in the UI (see Testing principles); name the visible texts, roles and labels a test will select on.
 
-   - **design.md** - "Current implementation reference" limited to this increment: the slice of data model (tables/fields), endpoints, key algorithms, external API details, config/env vars and notable quirks a rebuild needs for this release. Plus a section **"Observations"** with: in-scope behaviors that are untested, suspected bugs or inconsistencies found (documented as-is, not fixed), boundary decisions (what you kept out and why), and open questions for the reviewer.
+   - **design.md** - Start with **"Acceptance test plan (TDD)"**: a table mapping each scenario to its UI E2E test - existing title + file, or `to write` - with how the GIVEN is arranged (seed helper, mock server fixture, device API call) and which UI elements the THEN asserts on. Then "Current implementation reference" limited to this increment: the slice of data model (tables/fields), endpoints, key algorithms, external API details, config/env vars and notable quirks a rebuild needs for this release. Plus a section **"Observations"** with: in-scope behaviors that are untested, suspected bugs or inconsistencies found (documented as-is, not fixed), boundary decisions (what you kept out and why), and open questions for the reviewer.
 
    - **tasks.md** - review checklist (no implementation work), e.g.:
      ```markdown
      ## 1. Review
      - [ ] 1.1 Review spec requirements against the running application
-     - [ ] 1.2 Confirm the increment boundary (nothing from later items leaked in)
-     - [ ] 1.3 Resolve open questions in design.md
-     - [ ] 1.4 Archive the change to merge the spec into openspec/specs
+     - [ ] 1.2 Confirm every scenario is verifiable through the UI and mapped in the acceptance test plan
+     - [ ] 1.3 Confirm the increment boundary (nothing from later items leaked in)
+     - [ ] 1.4 Resolve open questions in design.md
+     - [ ] 1.5 Archive the change to merge the spec into openspec/specs
      ```
 
 5. **Validate**: `openspec validate "<change-id>" --strict`. Fix all issues.
@@ -75,5 +78,5 @@ Pick ONE item from `openspec/reverse-engineering/FEATURES.md`, study how the exi
 6. **Update the inventory**: mark the item `[~]` and append `- Change: openspec/changes/<change-id>/`. Add any split-off or newly discovered items (next free IDs, placed where they belong in the release order, with Scope/Sources), and adjust the Scope of neighbouring items if the boundary moved.
 
 7. **Report and stop**
-   - Summary: number of requirements/scenarios, what the app can do after this increment, the open questions and suspicious behaviors from design.md, any untested behavior, inventory changes.
+   - Summary: number of requirements/scenarios, how many scenarios have an existing UI test vs. `to write`, what the app can do after this increment, the open questions and suspicious behaviors from design.md, any untested behavior, inventory changes.
    - Next steps for the user: review/edit the change files; when satisfied, tick the tasks and archive it with the `openspec-archive-change` skill (this merges the spec into `openspec/specs/` and is required before later `(extends)` items of the same capability); then run `reverse-engineer-feature` again in a new session for the next item.

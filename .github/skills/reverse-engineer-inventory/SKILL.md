@@ -13,6 +13,13 @@ Create (or refresh) `openspec/reverse-engineering/FEATURES.md`: a checklist of e
 
 **Guiding picture**: imagine a team rebuilding this app from an empty repository. They start with the thinnest end-to-end slice that can be released (a "walking skeleton"), ship it, and then add one small, user-visible feature per release until the app matches today's behavior. The inventory is that release plan. Every item, applied in order on top of the items before it, must leave a working, releasable application.
 
+**Testing principles (non-negotiable)**: the rebuild follows the **testing trophy** and **TDD**.
+- Every increment MUST be verifiable through the **UI**: its acceptance criteria are written first as failing end-to-end tests that drive the browser like a user (role/label/text selectors), then made to pass. An increment with no UI-observable outcome is not an increment.
+- The bulk of confidence comes from these UI-driven integration/E2E tests running against the real stack (with mock external services); static checks (types, lint) are the base; unit tests are rare and never the acceptance criterion.
+- Behavior triggered outside the browser (background jobs, device/plugin APIs, external callbacks, startup cleanup) is still accepted through the UI: arrange via the external actor (mock server, device API call, scheduler), then **assert what the user sees** (e.g. a KOReader sync makes the book appear on the dashboard; the daily sync makes today's weight appear). API-level or database-level assertions are allowed only as *supplementary* checks inside an item that also has a UI acceptance test - never as an item's only test.
+- Deliverables with their own UI (e.g. the KOReader plugin) are never skipped: they are accepted by running the real host application (e.g. KOReader) with the deliverable installed, driving its UI, and asserting in that UI and/or in the web app.
+- Purely non-functional or operational concerns with no UI outcome (HTTP caching headers, deployment, storage layout) are folded into the increment whose UI acceptance test exercises them, as constraints with supplementary checks, or marked `[-]` with the reason "not UI-testable".
+
 **Boundary**: This skill only writes `openspec/reverse-engineering/FEATURES.md`. Do not create changes, specs or edit source code.
 
 ---
@@ -41,6 +48,7 @@ Create (or refresh) `openspec/reverse-engineering/FEATURES.md`: a checklist of e
    - **Vertical**: each increment delivers something a user (or an integrated device/external system) can observe end to end - UI + API + persistence together. Never cut horizontally ("database for X", "API for X", "UI for X").
    - **Releasable**: after applying the increment the app still works and is shippable. No item may depend on a later item.
    - **Simplest first**: the first increment of a capability is its minimal useful form (e.g. "show today's weight"). Refinements come as later, separate items: period selection, diffs, charts, empty/edge states, validation, editing/removal, settings, mobile tweaks, performance/robustness (e.g. concurrency, cleanup jobs).
+   - **UI-testable**: every increment states its UI acceptance tests - what a user does and sees in the browser. Prefer existing E2E test titles; where today's tests only check the API/database (or nothing), describe the missing UI acceptance test as `(to write) "<title>"`. If no UI-visible outcome can be found, merge the behavior into an item that has one or mark it `[-]` (not UI-testable).
    - Edge cases and error handling that tests cover belong to an increment - either together with the happy path when tiny, or as their own follow-up item.
    - Cross-cutting concerns (auth, caching, scheduled jobs, mobile layout) are introduced at the point a real release would need them, not all up front - except for what the walking skeleton needs.
    - If a capability already exists fully in `openspec/specs/`, mark its items `[x]`.
@@ -68,18 +76,23 @@ Create (or refresh) `openspec/reverse-engineering/FEATURES.md`: a checklist of e
 
    - [ ] **F01 `capability-path`** (new) - One-line summary of the user-observable behavior this increment adds.
      - Scope: what is in - and explicitly what is deferred to later items (by ID).
-     - Sources: `client/src/app/...`, `server/src/main/java/.../XController.java`, `test/tests/x.spec.ts` ("test title", ...)
+     - Acceptance (UI): `test/tests/x.spec.ts` ("existing UI test title", ...); (to write) "missing UI test title"
+     - Supplementary: optional API/DB-level tests owned by this item ("test title", ...)
+     - Sources: `client/src/app/...`, `server/src/main/java/.../XController.java`
      - Notes: optional (depends on Fxx, open questions)
    - [ ] **F02 `capability-path`** (extends) - ...
    ```
+
+   - Acceptance (UI) is mandatory and never empty. A test is "UI" only if it drives the browser and asserts on what the user sees.
 
    - `(new)` marks the first item of a capability, `(extends)` every later one.
    - IDs (`F01`, `F02`, ...) are stable; on refresh append new IDs after the highest existing one, even if placed in an earlier milestone. Position in the file, not ID, defines order.
    - Sources list the main entry points and the exact E2E test titles the increment covers, so the next session can start fast and every test is owned by exactly one item.
 
 6. **Self-check before finishing**
-   - Every E2E test title is assigned to exactly one item.
+   - Every E2E test title is assigned to exactly one item (as Acceptance or Supplementary).
+   - Every non-skipped item has at least one UI acceptance test (existing or `(to write)`); none relies only on API/DB checks.
    - No item references behavior of a later item; walking the list top to bottom always yields a working app.
    - No item is a horizontal layer or a catch-all; any item with more than ~5 requirements or ~4 tests is split.
 
-7. **Report** a short summary: number of milestones, number of items, the walking skeleton, anything ambiguous you want the user to decide (e.g. whether a component is in scope, alternative orderings). Suggest reviewing/reordering the list, then running `reverse-engineer-feature` in a new session.
+7. **Report** a short summary: number of milestones, number of items, the walking skeleton, how many `(to write)` UI acceptance tests are missing today, anything ambiguous you want the user to decide (e.g. whether a component is in scope, alternative orderings). Suggest reviewing/reordering the list, then running `reverse-engineer-feature` in a new session.
