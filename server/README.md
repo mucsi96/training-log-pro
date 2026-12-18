@@ -185,5 +185,3 @@ As last step it redirects back to previous url.
 - https://developer.withings.com/api-reference/
 - https://developers.strava.com/docs/authentication/
 - https://developers.strava.com/docs/reference/
-
-# Kubetools version: 31
