@@ -1,7 +1,6 @@
 .vagrant/
 .ssh/
 .kube/
-.ansible/
 lib/
 
 __pycache__
