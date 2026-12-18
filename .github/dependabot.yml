@@ -49,10 +49,6 @@ updates:
     allow:
       # Only the mock OIDC provider is tracked in the test pod.
       - dependency-name: "*mock-oidc-provider"
-  - package-ecosystem: pip
-    directory: /
-    patterns: ["*"]
-    multi-ecosystem-group: all-dependencies
   - package-ecosystem: github-actions
     directory: /
     patterns: ["*"]
