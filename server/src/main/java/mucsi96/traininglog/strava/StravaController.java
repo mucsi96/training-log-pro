@@ -53,7 +53,7 @@ public class StravaController {
     } catch (OAuth2AuthorizationException ex) {
       String token = tokenService.generate(principal.getName());
       String authorizeUrl = ServletUriComponentsBuilder.fromRequestUri(servletRequest)
-          .replacePath(servletRequest.getContextPath() + "/strava/authorize")
+          .replacePath("/api/strava/authorize")
           .queryParam("token", token)
           .toUriString();
       return ResponseEntity.status(HttpStatus.UNAUTHORIZED)

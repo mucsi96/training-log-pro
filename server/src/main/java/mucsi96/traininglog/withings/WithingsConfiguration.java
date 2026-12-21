@@ -69,7 +69,7 @@ public class WithingsConfiguration {
   SecurityFilterChain withingsSecurityFilterChain(HttpSecurity http, TokenService tokenService,
       ClientRegistrationRepository clientRegistrationRepository) throws Exception {
     return http
-        .securityMatcher("/withings/authorize")
+        .securityMatcher("/api/withings/authorize")
         .csrf(AbstractHttpConfigurer::disable)
         .addFilterBefore(new OneTimeTokenBridgeFilter(tokenService),
             AbstractPreAuthenticatedProcessingFilter.class)

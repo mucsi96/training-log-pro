@@ -25,7 +25,7 @@ a filesystem quota. The queue directory is not included in folder backups, and
 `device_book` data is excluded from p07 database backups.
 
 `scripts/deploy.sh` sets the Deployment strategy to **Recreate** before upgrades
-and after installation (spring-app 37 does not expose a strategy value):
+and after installation (spring-app 38 does not expose a strategy value):
 the old bytea-only server must stop before the new server starts publishing
 metadata-only rows. This causes brief API downtime during deployment. The
 old database-backed queue entries are removed by the migration before dropping

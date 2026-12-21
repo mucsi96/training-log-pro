@@ -116,8 +116,6 @@ spec:
       env:
         - name: STORAGE_DIRECTORY
           value: /app/storage
-        - name: SPRING_ACTUATOR_PORT
-          value: "8182"
         - name: DB_URL
           value: jdbc:postgresql://localhost:5432/test
         - name: DB_USERNAME
@@ -129,7 +127,7 @@ spec:
       livenessProbe:
         httpGet:
           path: /actuator/health/readiness
-          port: 8182
+          port: 8080
         # The native executable is serving within a second of the container
         # starting, so there is nothing to wait for before the first probe. The
         # window stays generous because readiness still waits for the db

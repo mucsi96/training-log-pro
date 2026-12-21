@@ -32,11 +32,13 @@ CLIENT_ORIGIN=$(jq -er '.hostname | select(test("^[a-z0-9.-]+\\.web\\.core\\.win
 
 echo "Updating Helm repositories..."
 # The mucsi96 charts no longer bundle Prometheus exporter sidecars or
-# ServiceMonitors (client-app >= 22.0.0, spring-app >= 30.0.0, node-app >= 20.0.0).
-# This deploy rolls out the updated charts and drops those containers.
+# ServiceMonitors (client-app >= 22.0.0, spring-app >= 30.0.0).
+# spring-app 38.0.0 routes only /api to port 8080 without a rewrite: the server
+# serves its controllers under /api itself and Actuator at /actuator on the same
+# port (in-cluster only). It no longer accepts basePath or springActuatorPort.
 helm repo add mucsi96 https://mucsi96.github.io/k8s-helm-charts --force-update
 
-springAppChartVersion=37.0.0
+springAppChartVersion=38.0.0
 staticClientAppChartVersion=5.0.0
 helm status "$AUTH_RELEASE" --namespace training-log >/dev/null
 helm show chart mucsi96/spring-app --version "$springAppChartVersion" >/dev/null
@@ -48,7 +50,7 @@ helm upgrade training-log-integrations "$(dirname "$0")/../deploy/integrations" 
 
 echo "Deploying server: $SERVER_IMAGE using spring-app chart $springAppChartVersion"
 
-# spring-app 37 does not expose Deployment strategy. Stop the bytea-only pod
+# spring-app 38 does not expose Deployment strategy. Stop the bytea-only pod
 # before publishing metadata-only rows, and retain this policy on later upgrades.
 SERVER_DEPLOYMENT=$(kubectl get deployment "$SERVER_RELEASE_NAME" -n training-log --ignore-not-found -o name)
 if [[ -n "$SERVER_DEPLOYMENT" ]]; then
@@ -68,7 +70,6 @@ helm upgrade $SERVER_RELEASE_NAME mucsi96/spring-app \
     --version $springAppChartVersion \
     --set-string image="$SERVER_IMAGE" \
     --set host=$HOSTNAME \
-    --set basePath=/api \
     --set-json auth="$PROXY_AUTH" \
     --set clientId=$API_CLIENT_ID \
     --set serviceAccountName=training-log-api-workload-identity \

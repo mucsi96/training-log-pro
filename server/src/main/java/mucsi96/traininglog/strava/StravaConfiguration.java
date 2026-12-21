@@ -55,7 +55,7 @@ public class StravaConfiguration {
   SecurityFilterChain stravaSecurityFilterChain(HttpSecurity http, TokenService tokenService,
       ClientRegistrationRepository clientRegistrationRepository) throws Exception {
     return http
-        .securityMatcher("/strava/authorize")
+        .securityMatcher("/api/strava/authorize")
         .csrf(AbstractHttpConfigurer::disable)
         .addFilterBefore(new OneTimeTokenBridgeFilter(tokenService),
             AbstractPreAuthenticatedProcessingFilter.class)
