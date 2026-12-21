@@ -25,7 +25,7 @@ import lombok.Data;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping(value = "/pushups", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/pushups", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 public class PushupController {
 

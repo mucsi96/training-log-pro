@@ -20,7 +20,7 @@ import mucsi96.traininglog.api.RideStats;
 import mucsi96.traininglog.segments.PodiumService;
 
 @RestController
-@RequestMapping(value = "/ride", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/ride", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 @PreAuthorize("hasAuthority('APPROLE_readWorkouts')")
 public class RideController {

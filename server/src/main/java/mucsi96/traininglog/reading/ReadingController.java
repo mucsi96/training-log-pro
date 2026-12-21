@@ -29,7 +29,7 @@ import mucsi96.traininglog.api.Book;
 import mucsi96.traininglog.reading.ReadingService.BookSummary;
 
 @RestController
-@RequestMapping(value = "/reading", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/reading", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 public class ReadingController {
 

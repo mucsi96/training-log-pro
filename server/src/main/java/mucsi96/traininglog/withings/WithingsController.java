@@ -28,7 +28,7 @@ import mucsi96.traininglog.core.TokenService;
 import mucsi96.traininglog.core.DailySyncService;
 
 @RestController
-@RequestMapping("/withings")
+@RequestMapping("/api/withings")
 @RequiredArgsConstructor
 @Slf4j
 public class WithingsController {

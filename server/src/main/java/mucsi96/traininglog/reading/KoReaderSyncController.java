@@ -27,7 +27,7 @@ public class KoReaderSyncController {
   private final DeviceService deviceService;
   private final ReadingService readingService;
 
-  @PostMapping(value = "/reading/koreader-sync", consumes = MediaType.APPLICATION_JSON_VALUE)
+  @PostMapping(value = "/api/reading/koreader-sync", consumes = MediaType.APPLICATION_JSON_VALUE)
   ResponseEntity<Void> sync(
       @RequestHeader(value = "Authorization", required = false) String authorizationHeader,
       @Valid @RequestBody KoReaderSyncRequest request) {

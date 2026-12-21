@@ -28,7 +28,7 @@ import mucsi96.traininglog.core.TokenService;
 import mucsi96.traininglog.core.DailySyncService;
 
 @RestController
-@RequestMapping("/strava")
+@RequestMapping("/api/strava")
 @RequiredArgsConstructor
 @Slf4j
 public class StravaController {
