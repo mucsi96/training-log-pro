@@ -30,7 +30,7 @@ import mucsi96.traininglog.api.DailyTask;
 import mucsi96.traininglog.api.DailyTaskStatus;
 
 @RestController
-@RequestMapping(value = "/tasks", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/tasks", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 public class DailyTaskController {
 

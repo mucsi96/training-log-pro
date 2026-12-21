@@ -24,7 +24,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import mucsi96.traininglog.api.DeviceBook;
 
 @RestController
-@RequestMapping("/device/books")
+@RequestMapping("/api/device/books")
 @RequiredArgsConstructor
 public class DeviceBookController {
 

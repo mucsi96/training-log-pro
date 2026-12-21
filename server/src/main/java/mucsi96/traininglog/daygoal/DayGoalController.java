@@ -15,7 +15,7 @@ import lombok.RequiredArgsConstructor;
 import mucsi96.traininglog.api.DayGoalStats;
 
 @RestController
-@RequestMapping(value = "/day-goal", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/day-goal", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 @PreAuthorize("hasAuthority('APPROLE_readWorkouts')")
 public class DayGoalController {

@@ -17,7 +17,7 @@ import mucsi96.traininglog.api.FitnessMeasurement;
 import mucsi96.traininglog.api.FitnessTimeline;
 
 @RestController
-@RequestMapping(value = "/fitness", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/fitness", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 @PreAuthorize("hasAuthority('APPROLE_readWorkouts')")
 public class FitnessController {

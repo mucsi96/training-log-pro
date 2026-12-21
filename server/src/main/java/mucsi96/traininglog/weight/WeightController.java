@@ -18,7 +18,7 @@ import mucsi96.traininglog.api.WeightHistory;
 import mucsi96.traininglog.api.WeightMeasurement;
 
 @RestController
-@RequestMapping(value = "/weight", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/weight", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 @PreAuthorize("hasAuthority('APPROLE_readWorkouts')")
 public class WeightController {

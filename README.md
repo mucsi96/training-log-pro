@@ -49,7 +49,12 @@ Deployment empties `$web` and `assets`, then uploads only the latest assets with
 one-year caching and publishes `$web/index.html` last with `no-store`.
 Downtime is intentional; old bundles are removed.
 The `static-client-app` 5.0.0 chart replaces the client Deployment with an
-authenticated HTTPS website origin; `spring-app` 37.0.0 gates API sessions.
+authenticated HTTPS website origin; `spring-app` 38.0.0 gates API sessions.
+`spring-app` 38.0.0 routes `/api` to the server's port 8080 without rewriting
+the path, so the server serves its controllers under `/api` itself (no servlet
+context path). Actuator runs on the same port at `/actuator`, outside `/api`,
+and is reachable only from inside the cluster; the kubelet probes call
+`/actuator/health/liveness` and `/actuator/health/readiness`.
 
 `deploy/integrations` owns more-specific routes for GET Strava/Withings OAuth
 callbacks, POST KOReader sync, and GET/DELETE device book delivery. These routes
@@ -135,7 +140,6 @@ the server on a JVM for local development is unaffected - `mvn spring-boot:run
 | Variable | Description |
 |---|---|
 | `AZURE_KEYVAULT_ENDPOINT` | Azure Key Vault endpoint URL |
-| `SPRING_ACTUATOR_PORT` | Port for Spring Boot Actuator endpoints |
 | `STORAGE_DIRECTORY` | Mounted storage root (`/app/storage` in production); EPUBs use its `device-books/` subdirectory. The local profile uses `./storage`. |
 
 ## Port Mapping
@@ -149,10 +153,9 @@ All host-bound ports use the 80-89 range to avoid conflicts.
 | 5480 | PostgreSQL | Test pod |
 | 5481 | PostgreSQL | Test DB pod |
 | 5482 | PostgreSQL | Dev pod |
-| 8080 | Spring Boot server | Test pod (internal, behind Traefik) |
-| 8081 | Spring Boot server | Local dev (VSCode) |
+| 8080 | Spring Boot server and actuator (`/actuator`) | Test pod (internal, behind Traefik) |
+| 8081 | Spring Boot server and actuator (`/actuator`) | Local dev (VSCode) |
 | 8089 | Mock OAuth2 provider | Test pod |
 | 8180 | Traefik HTTP | Test pod |
 | 8181 | Traefik dashboard | Test pod |
 | 4280 | Angular dev server | Local dev |
-| 8182 | Spring Boot actuator | Test pod / Local dev |

@@ -28,7 +28,7 @@ import mucsi96.traininglog.core.TokenService;
 import mucsi96.traininglog.core.DailySyncService;
 
 @RestController
-@RequestMapping("/withings")
+@RequestMapping("/api/withings")
 @RequiredArgsConstructor
 @Slf4j
 public class WithingsController {
@@ -53,7 +53,7 @@ public class WithingsController {
     } catch (OAuth2AuthorizationException ex) {
       String token = tokenService.generate(principal.getName());
       String authorizeUrl = ServletUriComponentsBuilder.fromRequestUri(servletRequest)
-          .replacePath(servletRequest.getContextPath() + "/withings/authorize")
+          .replacePath("/api/withings/authorize")
           .queryParam("token", token)
           .toUriString();
       return ResponseEntity.status(HttpStatus.UNAUTHORIZED)

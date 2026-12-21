@@ -11,7 +11,7 @@ import lombok.RequiredArgsConstructor;
 import mucsi96.traininglog.api.Coins;
 
 @RestController
-@RequestMapping(value = "/coins", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/coins", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 public class CoinsController {
 

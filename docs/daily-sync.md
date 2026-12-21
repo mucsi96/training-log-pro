@@ -30,7 +30,7 @@ mvn -f server/pom.xml package -DskipTests
 npm --prefix test exec -- playwright test --config test/playwright.scheduled-sync.config.ts
 ```
 
-The suite starts a separate test-profile server on ports 8281/8282 with a two-second
+The suite starts a separate test-profile server on port 8281 with a two-second
 cron, using the pod's database and mock APIs. Run it separately from the normal
 browser suite because both use the same database. It verifies background sync,
 encrypted token refresh, derived metrics, repeat-sync idempotency, and isolation

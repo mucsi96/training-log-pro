@@ -13,7 +13,7 @@ import mucsi96.traininglog.api.Settings;
 import mucsi96.traininglog.daygoal.DayGoalRequirementService;
 
 @RestController
-@RequestMapping(value = "/settings", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/settings", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 public class SettingsController {
 

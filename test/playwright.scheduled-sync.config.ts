@@ -8,14 +8,13 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   webServer: {
     command: 'node scheduled-sync/prepare.cjs && java -jar ../server/target/training-log-0.0.1-SNAPSHOT.jar --spring.profiles.active=test',
-    url: 'http://localhost:8282/actuator/health',
+    url: 'http://localhost:8281/actuator/health',
     timeout: 120_000,
     env: {
       DB_URL: 'jdbc:postgresql://localhost:5480/test',
       DB_USERNAME: 'postgres',
       DB_PASSWORD: 'postgres',
       SERVER_PORT: '8281',
-      SPRING_ACTUATOR_PORT: '8282',
       DAILY_SYNC_CRON: '*/2 * * * * *',
       DAILY_SYNC_ZONE: 'Europe/Budapest',
       WITHINGS_API_URI: 'http://localhost:8180/withings',

@@ -31,7 +31,7 @@ import mucsi96.traininglog.api.Device;
 import mucsi96.traininglog.api.DeviceBook;
 
 @RestController
-@RequestMapping(value = "/devices", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/devices", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 public class DeviceController {
 

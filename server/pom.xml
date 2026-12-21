@@ -202,14 +202,12 @@
                    image, but the conditions they make match are, so each has
                    to make the same conditions match as the real value does at
                    runtime.
-                   The actuator port stands in for the one test-pod.yaml or the
-                   Helm release sets. The condition it decides is whether the
-                   management endpoints get a context of their own, which turns
-                   on the actuator port differing from the server port - not on
-                   either number - so this value only has to stay different
-                   from the server port, as it is. Running the two on one port
-                   at runtime would contradict what the image was built for,
-                   and silently: the wiring is already fixed.
+                   Actuator shares the server port, so the management endpoints
+                   have no context of their own and there is no actuator port
+                   to stand in for. Do not reintroduce management.server.port:
+                   whether Actuator gets a separate context is fixed at build
+                   time, so a port set only at runtime would be silently
+                   ignored.
                    A new required environment placeholder read by a condition
                    means adding it here too - the build fails with "Could not
                    resolve placeholder" when one is missing. Placeholders only
@@ -218,7 +216,6 @@
                    ${withings-client-id} and the rest - need nothing. -->
               <systemPropertyVariables>
                 <spring.cloud.azure.keyvault.secret.property-source-enabled>false</spring.cloud.azure.keyvault.secret.property-source-enabled>
-                <SPRING_ACTUATOR_PORT>8182</SPRING_ACTUATOR_PORT>
               </systemPropertyVariables>
             </configuration>
           </execution>

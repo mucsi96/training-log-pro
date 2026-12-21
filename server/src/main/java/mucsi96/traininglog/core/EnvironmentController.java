@@ -9,7 +9,7 @@ public class EnvironmentController {
   @Value("${thunderforest-api-key:}")
   private String thunderforestApiKey;
 
-  @GetMapping("/environment")
+  @GetMapping("/api/environment")
   public ConfigResponse getConfig() {
     return new ConfigResponse(thunderforestApiKey);
   }

@@ -32,7 +32,7 @@ public class SecurityConfiguration {
     @Bean
     @Order(3)
     SecurityFilterChain koReaderSyncFilterChain(HttpSecurity http) throws Exception {
-        http.securityMatcher("/reading/koreader-sync", "/device/books/**");
+        http.securityMatcher("/api/reading/koreader-sync", "/api/device/books/**");
         http.csrf(csrf -> csrf.disable());
         http.authorizeHttpRequests(requests -> requests.anyRequest().permitAll());
 
@@ -64,8 +64,8 @@ public class SecurityConfiguration {
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(
                         "/actuator/**",
-                        "/strava/authorize",
-                        "/withings/authorize")
+                        "/api/strava/authorize",
+                        "/api/withings/authorize")
                 .permitAll()
                 .anyRequest().hasAuthority("SCOPE_api-access"));
 
